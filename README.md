@@ -1,21 +1,29 @@
-# MAMA NEXUS
+# MAMA NEXUS — plataforma comercial
 
-Website institucional e catálogo comercial multissectorial da MAMA NEXUS.
+Marca principal MAMA NEXUS. Nome e identidade cromática do logótipo original preservados: azul-marinho, vermelho, dourado e branco.
 
-## Visão
-Uma marca, várias soluções. A MAMA NEXUS liga clientes, empresas e instituições a produtos, personalização, fornecimento e oportunidades de compra.
+## Funcionalidades
+- Catálogo com pesquisa e filtros SPORT, TECH, FASHION, BUSINESS e MARKET.
+- Pedido de cotação com produtos seleccionados.
+- Sourcing internacional e fornecimento B2B.
+- PostgreSQL para produtos, fornecedores, leads e auditoria.
+- Área administrativa com autenticação e controlo de funções.
 
-## Departamentos
-- SPORT — equipamentos e personalização desportiva.
-- TECH — tecnologia de consumo e acessórios electrónicos.
-- FASHION — vestuário, calçado e acessórios.
-- BUSINESS — fornecimento institucional e soluções empresariais.
-- MARKET — utilidades, casa, lazer e mobilidade.
+## Segurança base
+Helmet/CSP, sessões PostgreSQL, cookies HttpOnly/SameSite e Secure em produção, bcrypt, regeneração de sessão, RBAC, CSRF e verificação de Origin em mutações administrativas, validação Zod, rate limiting, queries parametrizadas, auditoria e segredos via ambiente.
 
-## Desenvolvimento
-Projecto estático, sem dependências de build. Abrir index.html ou publicar com GitHub Pages.
+## Instalação
+1. Node.js 20+ e PostgreSQL.
+2. npm install
+3. Copiar .env.example para .env e definir valores fortes.
+4. Executar psql "$DATABASE_URL" -f db/schema.sql
+5. Definir temporariamente ADMIN_EMAIL e ADMIN_PASSWORD (14+ caracteres), executar npm run admin:create e remover essas variáveis.
+6. npm start
 
-## Próximas integrações
-Catálogo com stock/preços reais, WhatsApp Business, gestão de pedidos, backoffice, pagamentos e logística internacional.
+GitHub Pages sozinho não executa a API. Publicar frontend e API num alojamento Node com HTTPS e PostgreSQL privado/TLS. Configurar backups encriptados, monitorização, MFA, recuperação de palavra-passe, gestão de segredos, integrações oficiais e auditoria independente antes de processar dados reais.
 
-> Os produtos apresentados no protótipo são exemplos visuais e não representam stock ou preços confirmados.
+A estratégia institucional combina personalização, compra e revenda, fornecimento institucional e canais digitais. China, Índia, Emirados Árabes Unidos e outros mercados são origens de sourcing a avaliar. Priorizar SPORT, TECH e BUSINESS; expandir FASHION e MARKET após validação de procura e margens. Verificar documentação, amostras, autenticidade, garantias, prazos, custo total posto em Angola, stock e fluxo de caixa.
+
+Os artigos e imagens do catálogo são demonstrativos e não confirmam stock, preço ou fornecedor. Validar requisitos legais, fiscais, aduaneiros, garantias e protecção de dados em Angola antes do lançamento.
+
+Nenhum sistema é 100% seguro. Esta é uma base técnica que ainda requer configuração, revisão e operação profissional.
