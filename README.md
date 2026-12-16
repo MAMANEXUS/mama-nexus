@@ -27,3 +27,16 @@ A estratégia institucional combina personalização, compra e revenda, fornecim
 Os artigos e imagens do catálogo são demonstrativos e não confirmam stock, preço ou fornecedor. Validar requisitos legais, fiscais, aduaneiros, garantias e protecção de dados em Angola antes do lançamento.
 
 Nenhum sistema é 100% seguro. Esta é uma base técnica que ainda requer configuração, revisão e operação profissional.
+
+## Marketplace multivendedor
+Aplicar depois do schema inicial: `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`.
+- Clientes, fornecedores e afiliados têm contas separadas por função.
+- Contas de fornecedor e afiliado ficam pendentes de aprovação.
+- Fornecedores aprovados submetem produtos para revisão; a administração publica produtos.
+- Catálogo público permite pesquisa, categorias e ordenação.
+- Afiliados aprovados têm código/link, cliques e cálculo preliminar de comissão.
+- Encomendas ficam em `pending_payment`; não existe gateway de pagamento ligado.
+- O modo claro/escuro guarda a preferência no navegador.
+- Comissão inicial de afiliado: 5%, sujeita a termos comerciais aprovados.
+
+Antes de produção: implementar pagamentos e webhooks assinados, estornos, liquidação de comissões, cálculo de frete/impostos, notificações, recuperação de palavra-passe, MFA, KYC, contratos e políticas, antifraude e auditoria de segurança. Encomendas pendentes não são vendas pagas.
