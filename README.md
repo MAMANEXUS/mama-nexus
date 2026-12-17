@@ -49,3 +49,10 @@ Antes de produção: implementar pagamentos e webhooks assinados, estornos, liqu
 - Product moderation: `GET /api/admin/product-applications`, `PATCH /api/admin/products/:id/status`.
 
 Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`.
+
+
+## Contactos institucionais
+- **Marca:** MAMA NEXUS
+- **Telefone:** +244 976 228 886 / +244 942 702 400
+- **Morada:** Luanda, Av. Deolinda Rodrigues, Bairro Palanca, Rua O, Edifício Cavalo Branco, 2.º andar.
+- **E-mail:** por indicar pela equipa MAMA NEXUS.
