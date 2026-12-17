@@ -55,4 +55,4 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - **Marca:** MAMA NEXUS
 - **Telefone:** +244 976 228 886 / +244 942 702 400
 - **Morada:** Luanda, Av. Deolinda Rodrigues, Bairro Palanca, Rua O, Edifício Cavalo Branco, 2.º andar.
-- **E-mail:** por indicar pela equipa MAMA NEXUS.
+- **E-mail:** mamanexus636@gmail.com
