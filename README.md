@@ -40,3 +40,12 @@ Aplicar depois do schema inicial: `psql "$DATABASE_URL" -f db/migrations/002_mar
 - Comissão inicial de afiliado: 5%, sujeita a termos comerciais aprovados.
 
 Antes de produção: implementar pagamentos e webhooks assinados, estornos, liquidação de comissões, cálculo de frete/impostos, notificações, recuperação de palavra-passe, MFA, KYC, contratos e políticas, antifraude e auditoria de segurança. Encomendas pendentes não são vendas pagas.
+
+### Marketplace API endpoints added
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`.
+- `GET /api/products`, `GET /api/seller/summary`, `POST /api/seller/products`.
+- `GET /api/affiliate/summary`, `GET /r/:code` and `POST /api/orders`.
+- Admin partner approvals: `GET /api/admin/seller-applications`, `GET /api/admin/affiliate-applications` and corresponding PATCH endpoints.
+- Product moderation: `GET /api/admin/product-applications`, `PATCH /api/admin/products/:id/status`.
+
+Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`.
