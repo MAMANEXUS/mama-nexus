@@ -35,3 +35,40 @@
 :root[data-theme="dark"] .category-featured-grid button{background:#172335}
 @media(max-width:900px){.market-promo-row{grid-template-columns:1fr}.affiliate-feature{min-height:230px}.category-featured-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.category-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-featured-grid img{height:125px}.category-featured-head{align-items:start;gap:10px}.category-featured-head>span{max-width:90px;text-align:right}}
+
+/* MAMA NEXUS storefront visual direction — bright, clean and red-led */
+:root{--navy:#30343b;--red:#d10d17;--gold:#d9a52e;--ink:#20242b;--muted:#73777f;--line:#ececef;--soft:#fafafa;--surface:#fff}
+body{background:#fff;color:#20242b}
+.top{height:auto;min-height:36px;display:flex;align-items:center;justify-content:flex-start;gap:12px;background:#d10d17;color:#fff;padding:9px 2%;font-size:11px;letter-spacing:0;text-align:left}
+.top a{position:static;color:#fff;font-weight:600}
+.top-links{margin-left:auto;display:flex;gap:18px;align-items:center}
+header{height:92px;padding:0 2%;background:#fff;border-bottom:1px solid #eee;gap:22px}
+header img{width:205px}
+nav{gap:20px;color:#262a30;font-size:12px}
+nav a:hover,.headlink:hover{color:var(--red)}
+.hero{padding-top:38px;padding-bottom:38px;min-height:520px}
+.hero figure{height:420px;border-radius:8px;overflow:hidden}
+.hero figure label{right:16px;border-radius:5px}
+.trust{background:#fff;border:1px solid #eee;border-radius:7px;margin:0 2%;padding:22px 2%;grid-template-columns:repeat(4,1fr)}
+.trust b{color:var(--red)}
+.marketplace{background:#fff}
+.market-head h2{color:#20242b}
+.appliance-banner{background:linear-gradient(105deg,#111c34 0%,#18233b 42%,#b90d1b 100%);border-radius:8px}
+.market-promo-row{grid-template-columns:minmax(260px,.28fr) minmax(0,1fr);gap:24px}
+.affiliate-feature{min-height:235px;border-radius:8px;background:linear-gradient(135deg,#d10d17,#ed252b 78%,#b80a13);box-shadow:none}
+.category-featured-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.category-featured-grid button{background:#fff;border-color:#eee;border-radius:7px;text-align:center}
+.category-featured-grid img{height:112px}
+.category-featured-grid b,.category-featured-grid small{margin-left:5px;margin-right:5px}
+.market-cat.active,.market-cat:hover,.tools button.active,.tools button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.market-cat,.market-tools input,.market-tools select{background:#fff}
+.b2b{background:#fff4f4;color:#20242b}
+.b2b p{color:#686d75!important}
+.b2b h2 em{color:var(--red)}
+.dark{background:var(--red);color:#fff}
+footer{background:#fff;color:#20242b;border-top:1px solid #eee}
+footer span,footer a,footer small{color:#646a73}
+footer img{background:#fff}
+.footer-contact>b{color:var(--red)}
+@media(max-width:1050px){nav{gap:12px;font-size:10px}.category-featured-grid{grid-template-columns:repeat(4,minmax(0,1fr))}header img{width:170px}}
+@media(max-width:760px){.top{font-size:9px;flex-wrap:wrap}.top-links{width:100%;margin:3px 0 0;justify-content:flex-end}.hero{padding-top:28px}.hero figure{height:300px}.trust{margin:0 3%;grid-template-columns:1fr 1fr}.market-promo-row{grid-template-columns:1fr}.category-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:0 4%;gap:10px}nav{background:#fff}.headlink{white-space:nowrap}}
