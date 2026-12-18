@@ -48,7 +48,7 @@ Antes de produção: implementar pagamentos e webhooks assinados, estornos, liqu
 - Admin partner approvals: `GET /api/admin/seller-applications`, `GET /api/admin/affiliate-applications` and corresponding PATCH endpoints.
 - Product moderation: `GET /api/admin/product-applications`, `PATCH /api/admin/products/:id/status`.
 
-Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`.
+Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`, and finally `psql "$DATABASE_URL" -f db/migrations/003_advertising.sql`.
 
 
 ## Contactos institucionais
