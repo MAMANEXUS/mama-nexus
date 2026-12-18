@@ -56,3 +56,10 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - **Telefone:** +244 976 228 886 / +244 942 702 400
 - **Morada:** Luanda, Av. Deolinda Rodrigues, Bairro Palanca, Rua O, Edifício Cavalo Branco, 2.º andar.
 - **E-mail:** mamanexus636@gmail.com
+
+## Gestor de publicidade e banners
+- O painel `/admin.html` permite carregar imagens JPG, PNG e WebP até 4 MB, pré-visualizar, criar campanhas, escolher posição, definir destino, datas e activar/pausar/eliminar.
+- Formatos recomendados: banner principal 1200×400 px; horizontal 1200×200 px; quadrado 600×600 px.
+- Aplicar `db/migrations/003_advertising.sql` depois das migrações anteriores.
+- Os ficheiros são guardados na pasta local `uploads/`. Em produção, usar volume persistente ou armazenamento de objectos (S3 compatível) com backup; o disco efémero de algumas plataformas de alojamento não preserva uploads após reinícios/redeploys.
+- A API pública só apresenta campanhas activas dentro do período definido. Upload e gestão exigem sessão administrativa, função owner/admin e token CSRF.
