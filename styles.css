@@ -91,3 +91,14 @@ footer img{background:#fff}
 .hero-perks{display:flex;flex-wrap:wrap;gap:15px;margin-top:34px;font-size:9px;color:#fff}
 @media(max-width:850px){.hero-store{grid-template-columns:1fr}.hero-categories{display:grid;grid-template-columns:1fr 1fr}.hero-categories strong{grid-column:1/-1}.hero-categories a{font-size:10px;padding:10px}.hero-showcase{min-height:360px}.hero-copy{width:68%;padding:28px 5%}.hero-showcase>img{width:58%}}
 @media(max-width:560px){.hero-categories{grid-template-columns:1fr 1fr}.hero-showcase{min-height:390px;align-items:flex-start}.hero-copy{width:100%;padding:25px 6%;background:linear-gradient(90deg,#101a30ee,#101a30aa,transparent)}.hero-copy h1{font-size:27px;max-width:320px}.hero-copy p{font-size:11px;max-width:280px}.hero-showcase>img{width:100%;opacity:.55}.hero-perks{gap:8px;margin-top:20px}}
+
+
+/* Acessibilidade e acabamento responsivo da montra */
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #d9a52e;outline-offset:3px}
+.category-featured-grid button:active{transform:translateY(-1px)}
+.category-featured-grid img{background:#f5f5f5}
+.market-promo-row{align-items:stretch}
+.affiliate-feature{min-width:0}
+.hero-categories a:focus-visible,.market-cat:focus-visible{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:760px){.hero-store{padding:0 3%}.hero-showcase>img{object-position:center}.market-promo-row{margin:22px 0}.affiliate-feature{min-height:205px}.category-featured-grid button{min-height:190px}}
