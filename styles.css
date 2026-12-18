@@ -102,3 +102,6 @@ footer img{background:#fff}
 .hero-categories a:focus-visible,.market-cat:focus-visible{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:760px){.hero-store{padding:0 3%}.hero-showcase>img{object-position:center}.market-promo-row{margin:22px 0}.affiliate-feature{min-height:205px}.category-featured-grid button{min-height:190px}}
+
+.category-featured-grid button.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.hero-categories a:focus-visible,.category-featured-grid button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
