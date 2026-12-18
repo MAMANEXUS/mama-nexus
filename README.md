@@ -37,6 +37,7 @@ Aplicar depois do schema inicial: `psql "$DATABASE_URL" -f db/migrations/002_mar
 - Afiliados aprovados têm código/link, cliques e cálculo preliminar de comissão.
 - Encomendas ficam em `pending_payment`; não existe gateway de pagamento ligado.
 - O modo claro/escuro guarda a preferência no navegador.
+- As áreas de cliente, fornecedor e afiliado partilham navegação, rodapé e estilos responsivos em `portal.css`.
 - Comissão inicial de afiliado: 5%, sujeita a termos comerciais aprovados.
 
 Antes de produção: implementar pagamentos e webhooks assinados, estornos, liquidação de comissões, cálculo de frete/impostos, notificações, recuperação de palavra-passe, MFA, KYC, contratos e políticas, antifraude e auditoria de segurança. Encomendas pendentes não são vendas pagas.
