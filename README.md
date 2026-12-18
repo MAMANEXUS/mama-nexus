@@ -35,7 +35,7 @@ Aplicar depois do schema inicial: `psql "$DATABASE_URL" -f db/migrations/002_mar
 - Fornecedores aprovados submetem produtos para revisão; a administração publica produtos.
 - Catálogo público permite pesquisa, categorias e ordenação.
 - Afiliados aprovados têm código/link, cliques e cálculo preliminar de comissão.
-- Encomendas ficam em `pending_payment`; não existe gateway de pagamento ligado.
+- Encomendas ficam em `pending_payment`; o stock é reservado durante 30 minutos e libertado automaticamente quando a encomenda expira sem pagamento. Não existe gateway de pagamento ligado.
 - O modo claro/escuro guarda a preferência no navegador.
 - As áreas de cliente, fornecedor e afiliado partilham navegação, rodapé e estilos responsivos em `portal.css`.
 - Comissão inicial de afiliado: 5%, sujeita a termos comerciais aprovados.
@@ -64,3 +64,9 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - Aplicar `db/migrations/003_advertising.sql` depois das migrações anteriores.
 - Os ficheiros são guardados na pasta local `uploads/`. Em produção, usar volume persistente ou armazenamento de objectos (S3 compatível) com backup; o disco efémero de algumas plataformas de alojamento não preserva uploads após reinícios/redeploys.
 - A API pública só apresenta campanhas activas dentro do período definido. Upload e gestão exigem sessão administrativa, função owner/admin e token CSRF.
+
+
+### Expiração de encomendas e reserva de stock
+- Aplicar `db/migrations/004_order_expiry.sql` depois da migração 003.
+- Cada encomenda pendente reserva stock por 30 minutos. O servidor verifica periodicamente encomendas expiradas, marca-as como canceladas e devolve as quantidades ao stock dentro de uma transacção PostgreSQL.
+- Antes de ligar um gateway, implementar confirmação de pagamento idempotente e reconciliar pagamentos recebidos perto do prazo de expiração.
