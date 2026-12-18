@@ -70,3 +70,11 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - Aplicar `db/migrations/004_order_expiry.sql` depois da migração 003.
 - Cada encomenda pendente reserva stock por 30 minutos. O servidor verifica periodicamente encomendas expiradas, marca-as como canceladas e devolve as quantidades ao stock dentro de uma transacção PostgreSQL.
 - Antes de ligar um gateway, implementar confirmação de pagamento idempotente e reconciliar pagamentos recebidos perto do prazo de expiração.
+
+
+## Assistente de compras e apoio ao cliente
+- O botão de conversa está disponível na página inicial e permite procurar ofertas no catálogo publicado e esclarecer dúvidas sobre a plataforma.
+- A API pública `POST /api/assistant/chat` tem limite de 30 mensagens por hora e limita cada mensagem a 1.200 caracteres.
+- Sem `OPENAI_API_KEY`, funciona em modo básico com pesquisa no catálogo e respostas a perguntas frequentes. Para respostas conversacionais com IA, definir `OPENAI_API_KEY` no ambiente privado do servidor e, opcionalmente, `OPENAI_MODEL` (predefinição: `gpt-6.3-astra`).
+- A integração usa a Responses API do servidor (`https://api.openai.com/v1/responses`), com `store:false`. Nunca colocar a chave no JavaScript do navegador, no HTML ou no repositório.
+- O assistente só pode afirmar preços e disponibilidade que constem do catálogo activo. A integração de IA requer chave válida e saldo/limites de API configurados na conta OpenAI.
