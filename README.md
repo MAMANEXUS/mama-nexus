@@ -49,7 +49,7 @@ Antes de produção: implementar pagamentos e webhooks assinados, estornos, liqu
 - Admin partner approvals: `GET /api/admin/seller-applications`, `GET /api/admin/affiliate-applications` and corresponding PATCH endpoints.
 - Product moderation: `GET /api/admin/product-applications`, `PATCH /api/admin/products/:id/status`.
 
-Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`, and finally `psql "$DATABASE_URL" -f db/migrations/003_advertising.sql`.
+Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`, `psql "$DATABASE_URL" -f db/migrations/003_advertising.sql`, `psql "$DATABASE_URL" -f db/migrations/004_order_expiry.sql`, `psql "$DATABASE_URL" -f db/migrations/005_sales_automation.sql` and `psql "$DATABASE_URL" -f db/migrations/006_whatsapp_cloud_api.sql`. Execute each migration only once, in this order, after making a verified database backup.
 
 
 ## Contactos institucionais
@@ -71,7 +71,7 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - O assistente pode apresentar produtos encontrados no catálogo com a imagem registada, preço e ligação à ficha. A conversa é orientada pelo contexto de cada produto; só comunica características existentes no catálogo.
 - O botão **Quero ser contactado** abre um formulário para nome, telefone/WhatsApp, endereço opcional e horário preferido. O pedido só é registado com consentimento explícito.
 - O back office apresenta a fila do Call Center, com estado da chamada, horário preferido e ligação para abrir WhatsApp quando o contacto é um número válido.
-- Número de atendimento indicado: +244 955 425 200. A ligação abre uma conversa manual; não envia mensagens automaticamente.
+- Número de atendimento indicado: +244 935 728 000. A ligação abre uma conversa manual; o envio automático depende da configuração e validação da WhatsApp Business Platform / Cloud API.
 - A conta WhatsApp normal não suporta a automação oficial. Para mensagens automáticas, templates e webhooks será necessário configurar WhatsApp Business Platform / Cloud API, conta Meta Business, número elegível, aplicação, token e URL de webhook. Guardar credenciais apenas como secrets no alojamento, nunca no repositório.
 - Não recolher número de Bilhete de Identidade no primeiro contacto. Só recolher documentos numa fase posterior se houver necessidade legal/operacional validada e canal seguro.
 - Fotografias, vídeos e testemunhos de compradores só podem ser publicados com consentimento verificável. Não usar imagens de catálogo como prova social nem gerar depoimentos falsos.
