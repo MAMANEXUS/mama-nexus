@@ -63,7 +63,7 @@ app.post('/api/whatsapp/webhook',async(req,res)=>{
  try{
   for(const entry of req.body?.entry||[])for(const change of entry.changes||[]){
    const value=change.value||{};
-   for(const status of value.statuses||[])await pool.query('UPDATE whatsapp_messages SET delivery_status=$1 WHERE provider_message_id=$2',['sent','delivered','read','failed'].includes(status.status)?status.status:'unknown',status.id);
+   for(const status of value.statuses||[])await pool.query('UPDATE whatsapp_messages SET delivery_status=$1 WHERE provider_message_id=$2',[['sent','delivered','read','failed'].includes(status.status)?status.status:'unknown',status.id]);
    for(const msg of value.messages||[]){
     const phone=whatsappPhone(msg.from),providerId=String(msg.id||'');if(!phone||!providerId)continue;
     const profile=(value.contacts||[]).find(c=>whatsappPhone(c.wa_id)===phone)?.profile?.name||'';
