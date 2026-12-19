@@ -74,15 +74,40 @@ app.post('/api/whatsapp/webhook',async(req,res)=>{
     const optedOut=/^(parar|stop|sair|cancelar|nao quero mensagens|não quero mensagens)$/.test(normalized);
     await pool.query("INSERT INTO whatsapp_contacts(phone,profile_name,opted_out,last_inbound_at,updated_at) VALUES($1,$2,$3,NOW(),NOW()) ON CONFLICT(phone) DO UPDATE SET profile_name=CASE WHEN EXCLUDED.profile_name<>'' THEN EXCLUDED.profile_name ELSE whatsapp_contacts.profile_name END,opted_out=CASE WHEN EXCLUDED.opted_out THEN TRUE ELSE whatsapp_contacts.opted_out END,last_inbound_at=NOW(),updated_at=NOW()",[phone,profile,optedOut]);
     if(optedOut){if(process.env.WHATSAPP_ACCESS_TOKEN&&process.env.WHATSAPP_PHONE_NUMBER_ID)await sendWhatsAppText(phone,'Recebido. A MAMA NEXUS não enviará mais respostas automáticas para este contacto.');continue}
-    const contact=await pool.query('SELECT opted_out FROM whatsapp_contacts WHERE phone=$1',[phone]);if(contact.rows[0]?.opted_out)continue;
+    const contact=await pool.query('SELECT opted_out,conversation_state,selected_product_id,customer_name FROM whatsapp_contacts WHERE phone=$1',[phone]);if(contact.rows[0]?.opted_out)continue;
     if(msg.type!=='text'||!body.trim())continue;
+    const stage=contact.rows[0]?.conversation_state||'browse';
+    if(stage==='awaiting_name'){
+     if(body.trim().length<2||body.trim().length>120){await sendWhatsAppText(phone,'Por favor, indique o seu nome completo (2 a 120 caracteres).');continue}
+     await pool.query("UPDATE whatsapp_contacts SET customer_name=$1,conversation_state='awaiting_address',updated_at=NOW() WHERE phone=$2",[body.trim(),phone]);
+     await sendWhatsAppText(phone,'Obrigado, '+body.trim()+'. Indique a sua morada para a equipa (ou escreva PULAR se preferir informar depois).');continue;
+    }
+    if(stage==='awaiting_address'){
+     const address=/^pular$/i.test(body.trim())?'':body.trim().slice(0,500);
+     await pool.query("UPDATE whatsapp_contacts SET customer_address=$1,conversation_state='awaiting_consent',updated_at=NOW() WHERE phone=$2",[address,phone]);
+     await sendWhatsAppText(phone,'Autoriza a MAMA NEXUS a usar estes dados para o Call Center lhe ligar sobre o produto? Responda SIM para confirmar ou NÃO para cancelar.');continue;
+    }
+    if(stage==='awaiting_consent'){
+     if(!/^(sim|s|yes|confirmo|autorizo)$/i.test(body.trim())){await pool.query("UPDATE whatsapp_contacts SET conversation_state='browse',selected_product_id=NULL,customer_name='',customer_address='',updated_at=NOW() WHERE phone=$1",[phone]);await sendWhatsAppText(phone,'Pedido não registado. Não faremos a chamada. Quando desejar, pode voltar a solicitar apoio.');continue}
+     const details=await pool.query("SELECT id,name,department,price_amount,currency FROM products WHERE id=$1 AND status='active'",[contact.rows[0].selected_product_id]);
+     if(!details.rowCount){await pool.query("UPDATE whatsapp_contacts SET conversation_state='browse',selected_product_id=NULL WHERE phone=$1",[phone]);await sendWhatsAppText(phone,'Este produto já não está disponível no catálogo. Envie outra pesquisa para continuar.');continue}
+     const product=details.rows[0];
+     await pool.query("INSERT INTO leads(name,contact,department,products,details,address,product_id,channel,contact_consent_at,call_status) VALUES($1,$2,$3,$4,$5,$6,$7,'whatsapp',NOW(),'pending')",[contact.rows[0].customer_name,phone,product.department,product.name,'Pedido de chamada recebido pelo WhatsApp. Preço registado: '+product.price_amount+' '+product.currency+'.',((await pool.query('SELECT customer_address FROM whatsapp_contacts WHERE phone=$1',[phone])).rows[0]?.customer_address||''),product.id]);
+     await pool.query("UPDATE whatsapp_contacts SET conversation_state='browse',selected_product_id=NULL,customer_name='',customer_address='',updated_at=NOW() WHERE phone=$1",[phone]);
+     await sendWhatsAppText(phone,'Pedido registado! A equipa MAMA NEXUS irá analisar o seu pedido e ligar para '+phone+'. Obrigado pela preferência.');continue;
+    }
+    if(/^(contacto|comprar|quero comprar|atendente)$/i.test(body.trim())&&contact.rows[0]?.selected_product_id){
+     await pool.query("UPDATE whatsapp_contacts SET conversation_state='awaiting_name',updated_at=NOW() WHERE phone=$1",[phone]);
+     await sendWhatsAppText(phone,'Com todo o gosto. Para solicitar a chamada do Call Center, indique o seu nome completo.');continue;
+    }
     const catalog=await pool.query("SELECT p.id,p.name,p.description,p.brand,p.category_slug,p.department,p.price_amount,p.currency,p.stock_quantity,p.image_url,p.origin_country FROM products p JOIN seller_profiles s ON s.user_id=p.seller_id WHERE p.status='active' AND s.verification_status='verified' ORDER BY p.featured DESC,p.created_at DESC LIMIT 80");
     const matches=assistantMatches(body,catalog.rows);
     if(!whatsappEnabled())continue;
     if(matches.length){
      const chosen=matches.slice(0,3);
+     await pool.query("UPDATE whatsapp_contacts SET selected_product_id=$1,conversation_state='browse',updated_at=NOW() WHERE phone=$2",[chosen[0].id,phone]);
      const lines=chosen.map((p,i)=>(i+1)+'. '+p.name+' — '+Number(p.price_amount||0).toLocaleString('pt-PT')+' '+p.currency+'; stock registado: '+p.stock_quantity+'.').join('\n');
-     await sendWhatsAppText(phone,'Olá'+(profile?' '+profile:'')+'! Encontrei estas opções no catálogo MAMA NEXUS:\n'+lines+'\n\nOs dados dependem da actualização do fornecedor. Responda com o nome do produto para receber mais detalhes, ou escreva ATENDENTE para pedir apoio humano.');
+     await sendWhatsAppText(phone,'Olá'+(profile?' '+profile:'')+'! Encontrei estas opções no catálogo MAMA NEXUS:\n'+lines+'\n\nOs dados dependem da actualização do fornecedor. Responda CONTACTO para solicitar uma chamada do Call Center sobre a primeira opção, ou envie o nome de outro produto.');
      for(const p of chosen){if(!p.image_url)continue;const link=p.image_url.startsWith('https://')?p.image_url:(p.image_url.startsWith('/')?process.env.APP_ORIGIN.replace(/\/$/,'')+p.image_url:'');if(link)try{const id=await sendWhatsAppMessage(phone,{type:'image',image:{link,caption:p.name+' — '+Number(p.price_amount||0).toLocaleString('pt-PT')+' '+p.currency}});await pool.query("INSERT INTO whatsapp_messages(provider_message_id,phone,direction,message_type,body,delivery_status) VALUES($1,$2,'outbound','image',$3,'sent') ON CONFLICT(provider_message_id) DO NOTHING",[id,phone,p.name])}catch(e){process.stderr.write('Falha ao enviar imagem WhatsApp: '+String(e.message).slice(0,160)+'\n')}}
     }else{
      const reply=/^(ola|olá|bom dia|boa tarde|boa noite|oi|hello|hi)\b/i.test(body.trim())?'Olá! Bem-vindo à MAMA NEXUS. 👋 Que produto procura? Pode indicar o nome ou a categoria (telemóveis, electrodomésticos, relógios, informática, casa ou moda).':'Obrigado pela mensagem! Para localizar o produto certo, envie o nome do artigo ou a categoria e, se desejar, o seu orçamento. Escreva ATENDENTE se preferir falar com a nossa equipa.';
