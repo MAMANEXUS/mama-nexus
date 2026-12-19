@@ -56,3 +56,10 @@
 .cc-callback-due{font-weight:700;color:#a33b12}
 .cc-call-note-preview{color:#555b64;white-space:pre-wrap}
 @media(max-width:760px){.cc-callback-input,.cc-call-note{width:100%;min-width:0}}
+
+/* Internal alerts for scheduled call-backs */
+.cc-alert-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:13px 15px;border:1px solid #f0c7a8;border-left:4px solid #c94b32;border-radius:10px;background:#fff8f3;color:#71331f}
+.cc-alert-banner strong{font-size:12px;font-weight:800}
+.cc-alert-banner span{font-size:11px;color:#704b3c;flex:1}
+.cc-alert-banner .btn{margin-left:auto}
+@media(max-width:760px){.cc-alert-banner{align-items:stretch;flex-direction:column}.cc-alert-banner .btn{width:100%;margin-left:0}}
