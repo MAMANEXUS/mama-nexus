@@ -34,7 +34,8 @@ function render(d){const t=d.totals||{};cards.replaceChildren();[['Pedidos atrib
 async function load(){reload.disabled=true;note.textContent='A carregar indicadores…';try{const d=await api();render(d);note.textContent='Período: '+(period.options[period.selectedIndex]?.text||period.value)+'. '+d.definition}catch(e){note.textContent=e.message}finally{reload.disabled=false}}
 period.addEventListener('change',load);reload.addEventListener('click',load);
 const observer=new MutationObserver(()=>{if(!dashboard.hidden)load()});observer.observe(dashboard,{attributes:true,attributeFilter:['hidden']});if(!dashboard.hidden)load();
-})();\n
+})();
+
 /* Metas mensais e exportação do desempenho */
 (()=>{'use strict';
 const dashboard=document.getElementById('dashboard'),workspace=document.getElementById('call-centre-workspace');
