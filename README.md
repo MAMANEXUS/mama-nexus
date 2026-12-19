@@ -49,7 +49,7 @@ Antes de produção: implementar pagamentos e webhooks assinados, estornos, liqu
 - Admin partner approvals: `GET /api/admin/seller-applications`, `GET /api/admin/affiliate-applications` and corresponding PATCH endpoints.
 - Product moderation: `GET /api/admin/product-applications`, `PATCH /api/admin/products/:id/status`.
 
-Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`, `psql "$DATABASE_URL" -f db/migrations/003_advertising.sql`, `psql "$DATABASE_URL" -f db/migrations/004_order_expiry.sql`, `psql "$DATABASE_URL" -f db/migrations/005_sales_automation.sql` and `psql "$DATABASE_URL" -f db/migrations/006_whatsapp_cloud_api.sql` and `psql "$DATABASE_URL" -f db/migrations/007_call_center_goals.sql`. Execute each migration only once, in this order, after making a verified database backup.
+Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `psql "$DATABASE_URL" -f db/migrations/002_marketplace.sql`, `psql "$DATABASE_URL" -f db/migrations/003_advertising.sql`, `psql "$DATABASE_URL" -f db/migrations/004_order_expiry.sql`, `psql "$DATABASE_URL" -f db/migrations/005_sales_automation.sql` and `psql "$DATABASE_URL" -f db/migrations/006_whatsapp_cloud_api.sql` and `psql "$DATABASE_URL" -f db/migrations/007_call_center_goals.sql`, then `psql "$DATABASE_URL" -f db/migrations/008_call_center_followups.sql`. Execute each migration only once, in this order, after making a verified database backup.
 
 
 ## Contactos institucionais
@@ -96,3 +96,9 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - A administração pode definir metas mensais por operador para contactos atendidos e conversões; cada operador de vendas consulta apenas as próprias metas.
 - Aplicar `db/migrations/007_call_center_goals.sql` depois das migrações 002 a 006 e após backup verificado.
 - As metas e os indicadores são operacionais. “Conversão” significa lead marcado como ganho (`won`), não prova de pagamento recebido.
+
+
+### Qualidade de atendimento e retornos
+- O Call Center permite registar notas internas de até 500 caracteres por chamada, marcar chamadas sem resposta e agendar data/hora de retorno.
+- Os retornos ficam associados ao pedido e ao histórico de alterações; a equipa deve consultar a fila e contactar o cliente no horário combinado.
+- Aplicar `db/migrations/008_call_center_followups.sql` depois da migração 007. A migração adiciona `callback_at` e `call_notes`; fazer backup verificado antes de executar.
