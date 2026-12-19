@@ -20,3 +20,10 @@
 .cc-controls{display:flex;gap:8px;align-items:center;margin:13px 0 8px}.cc-controls select{flex:1;min-width:0}
 .cc-wa{display:inline-block;font-size:10px;margin-top:6px}.cc-empty{grid-column:1/-1;padding:24px;text-align:center;border:1px dashed #ddd;color:#73777f;font-size:12px}
 @media(max-width:760px){.cc-panel{padding:14px}.cc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-list{grid-template-columns:1fr}.cc-actions>*{width:100%;min-width:0}.cc-controls{align-items:stretch;flex-direction:column}}
+
+.cc-assignment{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0}
+.cc-assignment select{flex:1;min-width:180px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b;font-size:11px}
+.cc-assignee-label{font-size:10px;color:#646a73}
+.cc-history{flex-basis:100%;padding:8px 10px;border-radius:8px;background:#fafafa}
+.cc-history p{font-size:10px;line-height:1.5;color:#565b64;margin:5px 0}
+@media(max-width:760px){.cc-assignment{align-items:stretch;flex-direction:column}.cc-assignment select{width:100%;min-width:0}}
