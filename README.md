@@ -67,7 +67,7 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 
 
 ### Automação comercial e Call Center
-- Aplicar `db/migrations/005_sales_automation.sql` depois de `db/migrations/004_order_expiry.sql`.
+- Aplicar `db/migrations/005_sales_automation.sql` depois de `db/migrations/004_order_expiry.sql`, e depois `db/migrations/006_whatsapp_cloud_api.sql`.
 - O assistente pode apresentar produtos encontrados no catálogo com a imagem registada, preço e ligação à ficha. A conversa é orientada pelo contexto de cada produto; só comunica características existentes no catálogo.
 - O botão **Quero ser contactado** abre um formulário para nome, telefone/WhatsApp, endereço opcional e horário preferido. O pedido só é registado com consentimento explícito.
 - O back office apresenta a fila do Call Center, com estado da chamada, horário preferido e ligação para abrir WhatsApp quando o contacto é um número válido.
@@ -76,7 +76,7 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - Não recolher número de Bilhete de Identidade no primeiro contacto. Só recolher documentos numa fase posterior se houver necessidade legal/operacional validada e canal seguro.
 - Fotografias, vídeos e testemunhos de compradores só podem ser publicados com consentimento verificável. Não usar imagens de catálogo como prova social nem gerar depoimentos falsos.
 - Vídeos automáticos de produto ainda não estão integrados: o assistente pode usar imagens e descrições reais do catálogo, mas não deve prometer vídeos inexistentes.
-- Os pedidos são guardados na base de dados. A migração 005 é obrigatória antes de activar o novo formulário e a fila do Call Center.
+- Os pedidos são guardados na base de dados. As migrações 005 e 006 são obrigatórias antes de activar o novo formulário, fila do Call Center e integração WhatsApp.
 
 ### Expiração de encomendas e reserva de stock
 - Aplicar `db/migrations/004_order_expiry.sql` depois da migração 003. A migração `005_sales_automation.sql` deve ser aplicada em seguida.
