@@ -18,7 +18,8 @@ async function load(){if(busy)return;busy=true;status.textContent='A actualizar 
 search.addEventListener('input',render);filter.addEventListener('change',render);refresh.addEventListener('click',load);
 exportBtn.addEventListener('click',()=>{const columns=['name','contact','department','products','details','address','preferred_call_at','call_status','channel'];const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[columns.join(';'),...items.map(x=>columns.map(k=>quote(x[k])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='mama-nexus-call-center.csv';a.click();URL.revokeObjectURL(url)});
 const observer=new MutationObserver(()=>{if(!dashboard.hidden)load()});observer.observe(dashboard,{attributes:true,attributeFilter:['hidden']});if(!dashboard.hidden)load();
-})();\n
+})();
+
 /* Relatório de desempenho por operador */
 (()=>{'use strict';
 const dashboard=document.getElementById('dashboard'),workspace=document.getElementById('call-centre-workspace');
