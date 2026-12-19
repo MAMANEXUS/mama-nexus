@@ -49,3 +49,10 @@
 .cc-goal-input{width:100px;max-width:100%;padding:8px;border:1px solid #dfe2e7;border-radius:7px;background:#fff;color:#20242b}
 .cc-goals .cc-performance-table{min-width:700px}
 @media(max-width:760px){.cc-goals{padding:14px}.cc-performance-head .cc-period{margin-left:0}}
+
+/* Call quality and scheduled callbacks */
+.cc-callback-input{min-width:190px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b;font:inherit}
+.cc-call-note{flex-basis:100%;width:100%;min-height:58px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b;font:inherit;resize:vertical}
+.cc-callback-due{font-weight:700;color:#a33b12}
+.cc-call-note-preview{color:#555b64;white-space:pre-wrap}
+@media(max-width:760px){.cc-callback-input,.cc-call-note{width:100%;min-width:0}}
