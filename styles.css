@@ -105,3 +105,5 @@ footer img{background:#fff}
 
 .category-featured-grid button.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .hero-categories a:focus-visible,.category-featured-grid button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.wa-inbox{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,2fr);gap:18px;margin:20px 0}.wa-contact{display:block;width:100%;padding:10px;margin:5px 0;text-align:left;border:1px solid #dfe3e8;border-radius:8px;background:#fff;cursor:pointer}.wa-message{padding:9px 12px;margin:8px 0;border-radius:10px;background:#f1f3f6;overflow-wrap:anywhere}.wa-message.outbound{background:#fce8e9;margin-left:12%}.wa-message.inbound{margin-right:12%}#wa-messages{max-height:380px;overflow:auto;border:1px solid #e4e7eb;border-radius:10px;padding:10px;margin:10px 0}#wa-send-form{display:grid;gap:8px}#wa-send-form textarea,#wa-phone{width:100%;padding:10px;border:1px solid #dfe3e8;border-radius:8px}@media(max-width:700px){.wa-inbox{grid-template-columns:1fr}}
