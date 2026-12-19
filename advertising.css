@@ -1,0 +1,65 @@
+.ad-slot{width:min(100% - 40px,1240px);margin:24px auto;overflow:hidden;border-radius:14px}.ad-slot[hidden]{display:none}.ad-slot a,.ad-slot>div{display:block}.ad-slot img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover}.ad-slot-wide img{max-height:230px}.ad-slot-square{max-width:600px;margin:28px auto}.ad-slot-square img{aspect-ratio:1/1;object-fit:cover}.ad-manager{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:28px;margin:24px 0}.ad-manager form{display:grid;gap:12px;align-content:start}.ad-manager label{display:grid;gap:6px;font-weight:600}.ad-manager input,.ad-manager select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#222}.ad-manager #ad-preview{width:100%;max-height:240px;object-fit:contain;border:1px solid #eee;border-radius:10px}.ad-manager #advertisements article{padding:14px;margin:12px 0;border:1px solid #eee;border-radius:12px}.ad-manager #advertisements img{display:block;width:100%;max-height:150px;object-fit:contain;margin-bottom:10px}.ad-manager #advertisements button{margin:6px 8px 0 0}@media(max-width:760px){.ad-manager{grid-template-columns:1fr}.ad-slot{width:calc(100% - 24px);margin:16px auto}.ad-slot-square{max-width:420px}}
+/* Call Center operations workspace */
+.cc-panel{margin:24px 0 30px;padding:22px;border:1px solid #e7e8eb;border-radius:14px;background:#fff}
+.cc-heading>div{font-size:9px;letter-spacing:1.6px;color:#d10d17;font-weight:800}
+.cc-heading h3{font:800 24px Manrope;margin:7px 0 18px;color:#20242b}
+.cc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.cc-actions input,.cc-actions select,.cc-controls select{min-width:170px;padding:11px 12px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b}
+.cc-actions input{flex:1;min-width:220px}
+.cc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.cc-stat{padding:15px;border:1px solid #ececef;border-radius:10px;background:#fafafa}
+.cc-stat small,.cc-stat strong{display:block}.cc-stat small{font-size:10px;color:#73777f}.cc-stat strong{font:800 25px Manrope;margin-top:5px;color:#d10d17}
+.cc-status{font-size:11px;color:#73777f;min-height:18px}
+.cc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cc-card{min-width:0;padding:16px;border:1px solid #ececef;border-radius:11px;background:#fff}
+.cc-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cc-card h4{font:700 14px Manrope;margin:0 0 5px}.cc-card small{font-size:10px;color:#73777f}
+.cc-badge{padding:5px 8px;border-radius:20px;background:#fff2e4;color:#8b4c00;font-size:9px;font-weight:700;white-space:nowrap}
+.cc-details{font-size:11px;line-height:1.6;color:#30343b}
+.cc-contact{display:flex;flex-direction:column;gap:5px;font-size:10px;color:#73777f}.cc-contact a,.cc-wa{color:#d10d17;font-weight:700;text-decoration:none}
+.cc-controls{display:flex;gap:8px;align-items:center;margin:13px 0 8px}.cc-controls select{flex:1;min-width:0}
+.cc-wa{display:inline-block;font-size:10px;margin-top:6px}.cc-empty{grid-column:1/-1;padding:24px;text-align:center;border:1px dashed #ddd;color:#73777f;font-size:12px}
+@media(max-width:760px){.cc-panel{padding:14px}.cc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-list{grid-template-columns:1fr}.cc-actions>*{width:100%;min-width:0}.cc-controls{align-items:stretch;flex-direction:column}}
+
+.cc-assignment{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0}
+.cc-assignment select{flex:1;min-width:180px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b;font-size:11px}
+.cc-assignee-label{font-size:10px;color:#646a73}
+.cc-history{flex-basis:100%;padding:8px 10px;border-radius:8px;background:#fafafa}
+.cc-history p{font-size:10px;line-height:1.5;color:#565b64;margin:5px 0}
+@media(max-width:760px){.cc-assignment{align-items:stretch;flex-direction:column}.cc-assignment select{width:100%;min-width:0}}
+\n
+/* Call Center performance report */
+.cc-performance{margin:24px 0;padding:20px;border:1px solid #e7e8eb;border-radius:14px;background:#fff}
+.cc-performance-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cc-performance-head h3{font:800 20px Manrope;margin:0;color:#20242b}
+.cc-period{min-width:170px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b}
+.cc-performance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cc-performance-table-wrap{width:100%;overflow-x:auto;margin-top:16px}
+.cc-performance-table{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}
+.cc-performance-table th,.cc-performance-table td{padding:11px 10px;text-align:left;border-bottom:1px solid #ececef;white-space:nowrap}
+.cc-performance-table th{background:#fafafa;color:#555b64;font-weight:800}
+.cc-performance-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.cc-performance-note{font-size:10px;line-height:1.6;color:#73777f;margin:12px 0 0}
+@media(max-width:760px){.cc-performance{padding:14px}.cc-performance-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-performance-head>*{width:100%}}
+\n
+.cc-performance-head{justify-content:flex-start}
+.cc-performance-head .cc-period{margin-left:auto}
+.cc-goals{margin:18px 0;padding:20px;border:1px solid #e7e8eb;border-radius:14px;background:#fff}
+.cc-goals .cc-performance-head h3{font:800 18px Manrope;margin:0;color:#20242b}
+.cc-goal-input{width:100px;max-width:100%;padding:8px;border:1px solid #dfe2e7;border-radius:7px;background:#fff;color:#20242b}
+.cc-goals .cc-performance-table{min-width:700px}
+@media(max-width:760px){.cc-goals{padding:14px}.cc-performance-head .cc-period{margin-left:0}}
+
+/* Call quality and scheduled callbacks */
+.cc-callback-input{min-width:190px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b;font:inherit}
+.cc-call-note{flex-basis:100%;width:100%;min-height:58px;padding:10px;border:1px solid #dfe2e7;border-radius:8px;background:#fff;color:#20242b;font:inherit;resize:vertical}
+.cc-callback-due{font-weight:700;color:#a33b12}
+.cc-call-note-preview{color:#555b64;white-space:pre-wrap}
+@media(max-width:760px){.cc-callback-input,.cc-call-note{width:100%;min-width:0}}
+
+/* Internal alerts for scheduled call-backs */
+.cc-alert-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:13px 15px;border:1px solid #f0c7a8;border-left:4px solid #c94b32;border-radius:10px;background:#fff8f3;color:#71331f}
+.cc-alert-banner strong{font-size:12px;font-weight:800}
+.cc-alert-banner span{font-size:11px;color:#704b3c;flex:1}
+.cc-alert-banner .btn{margin-left:auto}
+@media(max-width:760px){.cc-alert-banner{align-items:stretch;flex-direction:column}.cc-alert-banner .btn{width:100%;margin-left:0}}
