@@ -66,8 +66,20 @@ Apply database setup in order: `psql "$DATABASE_URL" -f db/schema.sql`, then `ps
 - A API pública só apresenta campanhas activas dentro do período definido. Upload e gestão exigem sessão administrativa, função owner/admin e token CSRF.
 
 
+### Automação comercial e Call Center
+- Aplicar `db/migrations/005_sales_automation.sql` depois de `db/migrations/004_order_expiry.sql`.
+- O assistente pode apresentar produtos encontrados no catálogo com a imagem registada, preço e ligação à ficha. A conversa é orientada pelo contexto de cada produto; só comunica características existentes no catálogo.
+- O botão **Quero ser contactado** abre um formulário para nome, telefone/WhatsApp, endereço opcional e horário preferido. O pedido só é registado com consentimento explícito.
+- O back office apresenta a fila do Call Center, com estado da chamada, horário preferido e ligação para abrir WhatsApp quando o contacto é um número válido.
+- Número de atendimento indicado: +244 955 425 200. A ligação abre uma conversa manual; não envia mensagens automaticamente.
+- A conta WhatsApp normal não suporta a automação oficial. Para mensagens automáticas, templates e webhooks será necessário configurar WhatsApp Business Platform / Cloud API, conta Meta Business, número elegível, aplicação, token e URL de webhook. Guardar credenciais apenas como secrets no alojamento, nunca no repositório.
+- Não recolher número de Bilhete de Identidade no primeiro contacto. Só recolher documentos numa fase posterior se houver necessidade legal/operacional validada e canal seguro.
+- Fotografias, vídeos e testemunhos de compradores só podem ser publicados com consentimento verificável. Não usar imagens de catálogo como prova social nem gerar depoimentos falsos.
+- Vídeos automáticos de produto ainda não estão integrados: o assistente pode usar imagens e descrições reais do catálogo, mas não deve prometer vídeos inexistentes.
+- Os pedidos são guardados na base de dados. A migração 005 é obrigatória antes de activar o novo formulário e a fila do Call Center.
+
 ### Expiração de encomendas e reserva de stock
-- Aplicar `db/migrations/004_order_expiry.sql` depois da migração 003.
+- Aplicar `db/migrations/004_order_expiry.sql` depois da migração 003. A migração `005_sales_automation.sql` deve ser aplicada em seguida.
 - Cada encomenda pendente reserva stock por 30 minutos. O servidor verifica periodicamente encomendas expiradas, marca-as como canceladas e devolve as quantidades ao stock dentro de uma transacção PostgreSQL.
 - Antes de ligar um gateway, implementar confirmação de pagamento idempotente e reconciliar pagamentos recebidos perto do prazo de expiração.
 
