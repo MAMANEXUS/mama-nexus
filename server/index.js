@@ -106,7 +106,7 @@ app.post('/api/whatsapp/webhook',async(req,res)=>{
     if(matches.length){
      const chosen=matches.slice(0,3);
      await pool.query("UPDATE whatsapp_contacts SET selected_product_id=$1,conversation_state='browse',updated_at=NOW() WHERE phone=$2",[chosen[0].id,phone]);
-     const lines=chosen.map((p,i)=>(i+1)+'. '+p.name+' — '+Number(p.price_amount||0).toLocaleString('pt-PT')+' '+p.currency+'; stock registado: '+p.stock_quantity+'.').join('\n');
+     const lines=chosen.map((p,i)=>(i+1)+'. '+p.name+' — '+Number(p.price_amount||0).toLocaleString('pt-PT')+' '+p.currency+'; stock registado: '+p.stock_quantity+'. '+String(p.description||'Detalhes adicionais sob consulta.').slice(0,240)).join('\n');
      await sendWhatsAppText(phone,'Olá'+(profile?' '+profile:'')+'! Encontrei estas opções no catálogo MAMA NEXUS:\n'+lines+'\n\nOs dados dependem da actualização do fornecedor. Responda CONTACTO para solicitar uma chamada do Call Center sobre a primeira opção, ou envie o nome de outro produto.');
      for(const p of chosen){if(!p.image_url)continue;const link=p.image_url.startsWith('https://')?p.image_url:(p.image_url.startsWith('/')?process.env.APP_ORIGIN.replace(/\/$/,'')+p.image_url:'');if(link)try{const id=await sendWhatsAppMessage(phone,{type:'image',image:{link,caption:p.name+' — '+Number(p.price_amount||0).toLocaleString('pt-PT')+' '+p.currency}});await pool.query("INSERT INTO whatsapp_messages(provider_message_id,phone,direction,message_type,body,delivery_status) VALUES($1,$2,'outbound','image',$3,'sent') ON CONFLICT(provider_message_id) DO NOTHING",[id,phone,p.name])}catch(e){process.stderr.write('Falha ao enviar imagem WhatsApp: '+String(e.message).slice(0,160)+'\n')}}
     }else{
